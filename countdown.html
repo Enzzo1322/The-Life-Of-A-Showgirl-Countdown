@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown</title>
+  <style>
+    @font-face {
+      font-family: 'Gazetta';
+      src: url('https://fonts.cdnfonts.com/s/101139/Gazetta-Regular.woff') format('woff');
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Gazetta', serif;
+      background: #00e0b8;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: orange;
+      text-shadow: 2px 2px 5px white;
+    }
+
+    #countdown {
+      font-size: 6vw;
+      text-align: center;
+      font-weight: bold;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.6);
+    }
+  </style>
+</head>
+<body>
+  <div id="countdown"></div>
+
+  <script>
+    const targetDate = new Date("Oct 3, 2025 01:00:00").getTime();
+
+    const eras = [
+      {days: 11, bg: "linear-gradient(135deg, #00b050, #006400)", color: "#004d40", shadow: "2px 2px 5px white"}, // Debut
+      {days: 10, bg: "linear-gradient(135deg, #fff176, #fdd835)", color: "#bfa100", shadow: "2px 2px 5px white"}, // Fearless
+      {days: 9, bg: "linear-gradient(135deg, #ba68c8, #8e24aa)", color: "#4a148c", shadow: "2px 2px 5px white"}, // Speak Now
+      {days: 8, bg: "linear-gradient(135deg, #ef5350, #c62828)", color: "#f5deb3", shadow: "2px 2px 5px white"}, // Red
+      {days: 7, bg: "linear-gradient(135deg, #64b5f6, #1e88e5)", color: "white", shadow: "2px 2px 5px black"}, // 1989
+      {days: 6, bg: "linear-gradient(135deg, #000000, #434343)", color: "white", shadow: "2px 2px 5px black"}, // Reputation
+      {days: 5, bg: "linear-gradient(135deg, #f48fb1, #ec407a)", color: "#ffe4ec", shadow: "2px 2px 5px white"}, // Lover
+      {days: 4, bg: "linear-gradient(135deg, #bdbdbd, #757575)", color: "#424242", shadow: "2px 2px 5px white"}, // Folklore
+      {days: 3, bg: "linear-gradient(135deg, #8d6e63, #4e342e)", color: "#3e2723", shadow: "2px 2px 5px white"}, // Evermore
+      {days: 2, bg: "linear-gradient(135deg, #1a237e, #0d47a1)", color: "#ffb300", shadow: "2px 2px 5px white"}, // Midnights
+      {days: 1, bg: "linear-gradient(135deg, #f5f5f5, #bdbdbd)", color: "#424242", shadow: "2px 2px 5px white"}, // TTPD
+      {days: 0, bg: "linear-gradient(135deg, #ff9800, #e65100)", color: "#004d00", shadow: "2px 2px 5px white"}  // Showgirl
+    ];
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        (days < 10 ? "0" + days : days) + ":" +
+        (hours < 10 ? "0" + hours : hours) + ":" +
+        (minutes < 10 ? "0" + minutes : minutes) + ":" +
+        (seconds < 10 ? "0" + seconds : seconds);
+
+      // Atualiza era conforme dias restantes
+      const era = eras.find(e => e.days === days);
+      if (era) {
+        document.body.style.background = era.bg;
+        document.getElementById("countdown").style.color = era.color;
+        document.getElementById("countdown").style.textShadow = era.shadow;
+      }
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
