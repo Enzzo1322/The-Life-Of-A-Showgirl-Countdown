@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contagem Regressiva — 03/10/2025 01:00</title>
+
+  <style>
+    @font-face{
+      font-family: 'Gazzetta';
+      src: url('path/to/gazzetta.woff2') format('woff2');
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;700&display=swap');
+
+    :root{
+      --bg-aqua:#7fe7d9;
+      --text-orange:#ff7a00;
+    }
+
+    html,body{height:100%;margin:0;font-family:'Gazzetta', 'Oswald', system-ui, sans-serif}
+
+    body{
+      display:flex;align-items:center;justify-content:center;
+      background-color:var(--bg-aqua);
+      overflow:hidden;
+    }
+
+    .glitter{
+      position:fixed;inset:0;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.12) 0, rgba(255,255,255,0) 40%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.10) 0, rgba(255,255,255,0) 35%),
+        linear-gradient(135deg, rgba(255,255,255,0.03), rgba(0,0,0,0.02));
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .sparkles{
+      position:fixed;inset:0;z-index:0;pointer-events:none;background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 10 10'><circle cx='2' cy='2' r='1' fill='%23ffffff' opacity='0.9'/><circle cx='8' cy='8' r='0.8' fill='%23ffffff' opacity='0.7'/></svg>");
+      background-repeat:repeat;
+      opacity:0.18;
+      mix-blend-mode:overlay;
+      animation: drift 12s linear infinite;
+    }
+
+    @keyframes drift{
+      0%{transform: translateY(0) translateX(0) rotate(0deg)}
+      50%{transform: translateY(-30px) translateX(40px) rotate(45deg)}
+      100%{transform: translateY(0) translateX(0) rotate(0deg)}
+    }
+
+    .card{
+      position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px;
+      padding:36px 28px;border-radius:18px;background:rgba(255,255,255,0.06);backdrop-filter: blur(6px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      text-align:center;min-width:280px;
+    }
+
+    h1{
+      margin:0;font-size:clamp(24px,6vw,64px);letter-spacing:2px;
+      color:var(--text-orange);
+      text-shadow: 0 2px 0 #ffffff, 0 6px 20px rgba(0,0,0,0.15);
+      line-height:1;
+    }
+
+    .countdown{
+      display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+      font-size:clamp(18px,3.5vw,36px);color:var(--text-orange);
+      text-shadow: 0 2px 0 #ffffff, 0 6px 18px rgba(0,0,0,0.12);
+      font-weight:700;
+    }
+
+    .segment{min-width:70px;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,0.03)}
+    .label{display:block;font-size:0.5em;opacity:0.85;font-weight:400}
+
+    .small{font-size:14px;color:rgba(255,255,255,0.9)}
+
+    footer{margin-top:6px;font-size:12px;color:rgba(0,0,0,0.45)}
+
+    @media (max-width:420px){.segment{min-width:60px;padding:6px 10px}.card{padding:24px}}
+  </style>
+</head>
+<body>
+  <div class="glitter"></div>
+  <div class="sparkles"></div>
+
+  <main class="card" role="main" aria-live="polite">
+    <h1>Contagem para 03/10/2025 — 01:00</h1>
+
+    <div id="countdown" class="countdown" aria-hidden="false">
+      <div class="segment"><span id="days">0</span><span class="label">Dias</span></div>
+      <div class="segment"><span id="hours">0</span><span class="label">Horas</span></div>
+      <div class="segment"><span id="minutes">0</span><span class="label">Min</span></div>
+      <div class="segment"><span id="seconds">0</span><span class="label">Seg</span></div>
+    </div>
+
+    <p class="small">Baseado no horário do seu navegador.</p>
+    <footer>Se quiser usar a fonte Gazzetta exata, coloque o arquivo .woff2 no mesmo diretório e atualize o @font-face.</footer>
+  </main>
+
+  <script>
+    const target = new Date(2025, 9, 3, 1, 0, 0);
+
+    function updateCountdown(){
+      const now = new Date();
+      let diff = target - now;
+      if(diff < 0) diff = 0;
+
+      const seconds = Math.floor((diff/1000) % 60);
+      const minutes = Math.floor((diff/1000/60) % 60);
+      const hours = Math.floor((diff/1000/60/60) % 24);
+      const days = Math.floor(diff/1000/60/60/24);
+
+      document.getElementById('days').textContent = String(days).padStart(2,'0');
+      document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2,'0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2,'0');
+
+      if(diff === 0){
+        document.getElementById('countdown').innerHTML = '<div class="small">Chegou! 🎉</div>';
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
